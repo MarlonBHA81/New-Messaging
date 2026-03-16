@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add to Calendar Button — Demo</title>
+  <script type="module" src="/src/index.ts"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      --bg: #f8f9fc;
+      --surface: #fff;
+      --fg: #1a1a2e;
+      --muted: #64748b;
+      --accent: #4361ee;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f0f1a;
+        --surface: #1e1e2e;
+        --fg: #e2e8f0;
+        --muted: #94a3b8;
+        --border: #2d2d4e;
+      }
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--accent);
+      color: #fff;
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+
+    header h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.8rem); }
+    header p  { margin: 0; opacity: .85; font-size: 1.1rem; }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin: 0 0 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 32px;
+    }
+
+    .card h3 { margin: 0 0 6px; font-size: 1rem; color: var(--muted); font-weight: 500; }
+
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .demo-label {
+      font-size: 13px;
+      color: var(--muted);
+      width: 100%;
+    }
+
+    pre {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 16px 0 0;
+      color: var(--fg);
+    }
+
+    code { font-family: 'Fira Code', 'Cascadia Code', monospace; }
+
+    .attr { color: #e06c75; }
+    .val  { color: #98c379; }
+    .tag  { color: #61afef; }
+
+    .section-gap { margin-top: 48px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>📅 Add to Calendar Button</h1>
+  <p>A lightweight, zero-dependency web component — supports Google, Apple, Outlook, Office 365 &amp; Yahoo</p>
+</header>
+
+<main>
+
+  <!-- ── Basic usage ── -->
+  <div class="section-gap">
+    <h2>Basic Usage</h2>
+    <div class="card">
+      <h3>Default button</h3>
+      <div class="demo-row">
+        <add-to-calendar
+          title="Team Kickoff Meeting"
+          start="2026-04-15T10:00:00"
+          end="2026-04-15T11:00:00"
+          description="Quarterly team kickoff — all hands on deck!"
+          location="Conference Room B / Zoom"
+          timezone="America/New_York"
+        ></add-to-calendar>
+      </div>
+      <pre><code><span class="tag">&lt;add-to-calendar</span>
+  <span class="attr">title</span>=<span class="val">"Team Kickoff Meeting"</span>
+  <span class="attr">start</span>=<span class="val">"2026-04-15T10:00:00"</span>
+  <span class="attr">end</span>=<span class="val">"2026-04-15T11:00:00"</span>
+  <span class="attr">description</span>=<span class="val">"Quarterly team kickoff"</span>
+  <span class="attr">location</span>=<span class="val">"Conference Room B"</span>
+  <span class="attr">timezone</span>=<span class="val">"America/New_York"</span>
+<span class="tag">&gt;&lt;/add-to-calendar&gt;</span></code></pre>
+    </div>
+  </div>
+
+  <!-- ── All-day event ── -->
+  <div class="card">
+    <h3>All-day event</h3>
+    <div class="demo-row">
+      <add-to-calendar
+        title="Company Holiday"
+        start="2026-07-04"
+        end="2026-07-05"
+        all-day
+        label="Save the Date"
+      ></add-to-calendar>
+    </div>
+    <pre><code><span class="tag">&lt;add-to-calendar</span>
+  <span class="attr">title</span>=<span class="val">"Company Holiday"</span>
+  <span class="attr">start</span>=<span class="val">"2026-07-04"</span>
+  <span class="attr">end</span>=<span class="val">"2026-07-05"</span>
+  <span class="attr">all-day</span>
+  <span class="attr">label</span>=<span class="val">"Save the Date"</span>
+<span class="tag">&gt;&lt;/add-to-calendar&gt;</span></code></pre>
+  </div>
+
+  <!-- ── Button styles ── -->
+  <div class="section-gap">
+    <h2>Button Styles</h2>
+    <div class="card">
+      <div class="demo-row">
+        <span class="demo-label">default · flat · round · neumorphism · text</span>
+        <add-to-calendar title="Style Demo" start="2026-05-01T09:00:00" end="2026-05-01T10:00:00" button-style="default" label="Default"></add-to-calendar>
+        <add-to-calendar title="Style Demo" start="2026-05-01T09:00:00" end="2026-05-01T10:00:00" button-style="flat" label="Flat"></add-to-calendar>
+        <add-to-calendar title="Style Demo" start="2026-05-01T09:00:00" end="2026-05-01T10:00:00" button-style="round" label="Round"></add-to-calendar>
+        <add-to-calendar title="Style Demo" start="2026-05-01T09:00:00" end="2026-05-01T10:00:00" button-style="neumorphism" label="Neumorphism"></add-to-calendar>
+        <add-to-calendar title="Style Demo" start="2026-05-01T09:00:00" end="2026-05-01T10:00:00" button-style="text" label="Text"></add-to-calendar>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Theme ── -->
+  <div class="section-gap">
+    <h2>Dark Theme</h2>
+    <div class="card" style="background:#1e1e2e;border-color:#3a3a5c;">
+      <div class="demo-row">
+        <add-to-calendar
+          title="Night Launch Party"
+          start="2026-06-20T20:00:00"
+          end="2026-06-20T23:00:00"
+          theme="dark"
+          label="Add to Calendar"
+        ></add-to-calendar>
+        <add-to-calendar
+          title="Night Launch Party"
+          start="2026-06-20T20:00:00"
+          end="2026-06-20T23:00:00"
+          theme="dark"
+          button-style="flat"
+          label="Flat Dark"
+        ></add-to-calendar>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Limited options ── -->
+  <div class="section-gap">
+    <h2>Custom Calendar Options</h2>
+    <div class="card">
+      <h3>Google &amp; iCal only</h3>
+      <div class="demo-row">
+        <add-to-calendar
+          title="Webinar: Future of AI"
+          start="2026-09-10T14:00:00"
+          end="2026-09-10T15:30:00"
+          description="Join us for an exclusive webinar on AI trends."
+          options="google,ical"
+        ></add-to-calendar>
+      </div>
+      <pre><code><span class="attr">options</span>=<span class="val">"google,ical"</span></code></pre>
+    </div>
+  </div>
+
+  <!-- ── Dropdown up ── -->
+  <div class="section-gap" style="padding-bottom: 80px;">
+    <h2>Dropdown Direction</h2>
+    <div class="card">
+      <h3>Dropdown opens upward</h3>
+      <div class="demo-row" style="margin-top:80px;">
+        <add-to-calendar
+          title="Late Night Concert"
+          start="2026-11-15T22:00:00"
+          end="2026-11-16T01:00:00"
+          dropdown-direction="up"
+          label="Opens Up"
+        ></add-to-calendar>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+</body>
+</html>
